@@ -36,21 +36,15 @@ dd {
   padding: 0;
 }
 
-*,
-html {
-  background-color: #113;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Adjusted",
-    "Segoe UI", "Liberation Sans", sans-serif;
-}
-
-h1,
-h2,
-h3 {
+body {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-family: "CanvaSans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
 }
 
 .nav-wrapper {
   width: 100%;
-  border-bottom: 0px solid #c9c9c9;
 }
 
 nav {
@@ -81,7 +75,7 @@ nav {
 }
 
 nav a {
-  color: black;
+  color: inherit;
   text-decoration: none;
 }
 
@@ -101,91 +95,108 @@ nav .brand::before {
   background-repeat: no-repeat;
 }
 
-.wrapper {
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-image:
+    linear-gradient(
+      100deg,
+      rgb(1 17 40 / 82%),
+      rgb(1 17 40 / 52%) 47%,
+      rgb(1 17 40 / 8%) 88%
+    ),
+    linear-gradient(180deg, rgb(1 17 40 / 56%), transparent 30%),
+    url("/assets/melbourne-aerial.webp");
+  background-position: center;
+  background-size: cover;
+}
+
+.hero-header,
+.hero-main {
+  width: min(100% - 2 * clamp(1.5rem, 7vw, 7rem), 88rem);
+  margin-inline: auto;
+}
+
+.hero-header {
+  padding-block: clamp(1.6rem, 4vh, 2.75rem);
 }
 
 .logo {
-  display: flex;
-  justify-content: center;
-  margin-top: 5rem;
-  margin-bottom: 3rem;
+  display: inline-block;
+  width: clamp(10rem, 17vw, 14rem);
 }
 
-@media screen and (min-width: 768px) {
-  .logo {
-    margin-top: 10rem;
-  }
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-h1 {
-  /* color: #440; */
-  color: #eee;
-  text-align: center;
-  margin-bottom: 2rem;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0 1rem;
-
-  font-family: "CanvaSans", -apple-system, BlinkMacSystemFont,
-    "Segoe UI Adjusted", "Segoe UI", "Liberation Sans", sans-serif;
-  letter-spacing: -0.06em;
-  font-size: 32px;
-  font-weight: 600;
+.hero-main {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(3rem, 10vh, 8rem);
 }
 
-@media screen and (min-width: 768px) {
-  h1 {
-    font-size: 42px;
-  }
+.hero-copy {
+  max-width: 46rem;
 }
 
-h2 {
-  text-align: center;
-  font-size: 18px;
+.hero-copy h1 {
+  font-family: Baskerville, Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
   font-weight: 400;
-  margin: auto;
-  max-width: 800px;
-  color: white;
-  line-height: 150%;
-  padding-left: 1rem;
-  padding-right: 2rem;
-  margin-bottom: 3rem;
+  letter-spacing: -0.035em;
+  line-height: 0.99;
+  text-wrap: balance;
 }
 
-@media screen and (min-width: 768px) {
-  h2 {
-    font-size: 24px;
-  }
+.hero-copy p {
+  max-width: 28rem;
+  margin: 1.5rem 0 2rem;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 1.6;
 }
 
 .cta {
-  display: flex;
-  justify-content: center;
-  margin: 0 2rem;
-  margin-bottom: 8rem;
-  font-size: 1.6rem;
+  display: inline-block;
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  padding: 0.95rem 1.45rem;
   font-weight: 700;
-}
-
-.cta a {
-  color: white;
-  background-color: #007bff;
-  border-radius: 2em;
-  padding: 1rem 1.5rem;
-  cursor: pointer;
   text-decoration: none;
 }
 
-.cta a:hover {
-  background-color: #0056b3;
+.cta:hover {
+  background-color: var(--color-bronze);
+}
+
+.logo:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 3px;
+}
+
+@media (max-width: 42rem) {
+  .hero {
+    background-image:
+      linear-gradient(
+        180deg,
+        rgb(1 17 40 / 55%),
+        rgb(1 17 40 / 70%) 48%,
+        rgb(1 17 40 / 78%)
+      ),
+      url("/assets/melbourne-aerial.webp");
+    background-position: 64% center;
+  }
 }
 
 .features {
-  background-color: #9ef;
+  background-color: var(--color-navy);
+  color: var(--color-white);
   border-radius: 2em;
   padding: 2rem;
 }
@@ -223,6 +234,6 @@ h2 {
 
 .legal a {
   font-size: small;
-  color: #999;
+  color: var(--color-bronze);
   text-decoration: none;
 }

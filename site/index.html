@@ -13,7 +13,7 @@
       "@type": "Organization",
       "name": "Barker Property",
       "url": "https://barkerproperty.com.au/",
-      "logo": "https://barkerproperty.com.au/assets/logo.png",
+      "logo": "https://barkerproperty.com.au/assets/logo.svg",
       "description": "Discover beautifully renovated Melbourne apartments with Barker Property. Premium city living and stylish rental homes in prime locations, ready to move in."
     }
     </script>
@@ -40,6 +40,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="stylesheet" href="/palette.css" />
     <link rel="stylesheet" href="/index.css" type="text/css" />
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" sizes="32x32">
@@ -55,18 +56,19 @@
     ></script>
   </head>
   <body>
-    <div class="wrapper">
-      <div class="logo">
-        <img src="/assets/logo.png" alt="Logo" />
-      </div>
-      <h1>Looking for a rental in Melbourne?</h1>
-      <h2>
-        We can help. Short and medium term rentals available to move in
-        immediately.
-      </h2>
-      <p class="cta">
-        <a href="tel:0437807666">📞 Call 0437807666</a>
-      </p>
+    <div class="hero">
+      <header class="hero-header">
+        <a class="logo" href="/">
+          <img src="/assets/logo.svg" alt="Barker Property home" width="1335" height="275" />
+        </a>
+      </header>
+      <main class="hero-main">
+        <div class="hero-copy">
+          <h1>Looking for a rental in Melbourne?</h1>
+          <p>Short and medium term rentals available to move in immediately.</p>
+          <a class="cta" href="tel:0437807666">Call 0437 807 666</a>
+        </div>
+      </main>
     </div>
   </body>
 </html>
