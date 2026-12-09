@@ -13,6 +13,12 @@ Create a Git-integrated Pages project named `barkerproperty-interface` and conne
 | Build command | `exit 0` |
 | Build output directory | `site` |
 
+Automatic Cloudflare builds are disabled. Push changes to `main`, then run
+`make deploy` from this checkout. It dispatches a manual GitHub Actions
+workflow that uploads the pushed site to Pages. Configure the GitHub
+`production` environment with the `CLOUDFLARE_API_TOKEN` secret and
+`CLOUDFLARE_ACCOUNT_ID` variable; the dev checkout needs GitHub CLI access.
+
 ### Cutover
 
 1. Publish the `site/` layout on a `pages-migration` branch and check the generated `pages.dev` URL. Keep `main:/docs` and the GitHub Pages `CNAME` in place while it serves the live `www` site.
