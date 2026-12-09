@@ -1,6 +1,6 @@
-.PHONY: deploy
+.PHONY: publish
 
-deploy:
+publish:
 	@set -eu; \
 	test -z "$$(git status --porcelain)" || { echo 'Commit or discard working-tree changes before deploying.' >&2; exit 1; }; \
 	test "$$(git branch --show-current)" = main || { echo 'Deploy from the main branch.' >&2; exit 1; }; \

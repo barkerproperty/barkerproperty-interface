@@ -14,7 +14,7 @@ Create a Git-integrated Pages project named `barkerproperty-interface` and conne
 | Build output directory | `site` |
 
 Automatic Cloudflare builds are disabled. Push changes to `main`, then run
-`make deploy` from this checkout. It dispatches a manual GitHub Actions
+`make publish` from this checkout. It dispatches a manual GitHub Actions
 workflow that uploads the pushed site to Pages. Configure the GitHub
 `production` environment with the `CLOUDFLARE_API_TOKEN` secret and
 `CLOUDFLARE_ACCOUNT_ID` variable; the dev checkout needs GitHub CLI access.
