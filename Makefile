@@ -11,4 +11,4 @@ publish:
 
 .PHONY: preflight
 preflight:
-	@../platform-stack/scripts/preflight "$(CURDIR)"
+	@$(HOME)/preflight "$(CURDIR)"
