@@ -1,8 +1,18 @@
 name: Deploy Barker Property Pages
 
+run-name: ${{ inputs.mode }} ${{ github.workflow }} ${{ inputs.request_id }}
+
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        type: choice
+        options: [preflight, deploy]
+        default: preflight
+        required: true
+      request_id:
+        description: Preflight correlation ID
+        type: string
       commit:
         description: Expected main commit SHA (optional)
         type: string
@@ -15,21 +25,34 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
-    concurrency: production-pages-deploy
+    concurrency: production-pages-deploy-${{ inputs.mode }}
     steps:
       - name: Check requested commit
         env:
           EXPECTED_COMMIT: ${{ inputs.commit }}
         run: test -z "$EXPECTED_COMMIT" || test "$EXPECTED_COMMIT" = "$GITHUB_SHA"
       - uses: actions/checkout@v4
-      - name: Deploy to Cloudflare Pages
+      - name: Check Cloudflare Pages access or publish
+        shell: bash
         env:
+          PROJECT: barkerproperty-interface
+          MODE: ${{ inputs.mode }}
+          REQUEST_ID: ${{ inputs.request_id }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           : "${CLOUDFLARE_API_TOKEN:?Set the production Cloudflare API token}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Set the Cloudflare account ID}"
+          if [[ "$MODE" == preflight ]]; then
+            test -s site/index.html
+            curl --fail --silent --show-error --max-time 30 \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" |
+              jq -e --arg project "$PROJECT" '.success and .result.name == $project and .result.production_branch == "main"'
+            exit 0
+          fi
+          [[ "$MODE" == deploy && -z "$REQUEST_ID" ]] || exit 1
           npx --yes wrangler@4.172.1 pages deploy site \
-            --project-name barkerproperty-interface \
+            --project-name "$PROJECT" \
             --branch main \
             --commit-hash "$GITHUB_SHA"

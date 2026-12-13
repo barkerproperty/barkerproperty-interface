@@ -7,4 +7,8 @@ publish:
 	git fetch --quiet origin main; \
 	test "$$(git rev-parse HEAD)" = "$$(git rev-parse origin/main)" || { echo 'Push main before deploying.' >&2; exit 1; }; \
 	commit=$$(git rev-parse HEAD); \
-	gh workflow run deploy.yaml --ref main -f commit="$$commit"
+	gh workflow run deploy.yaml --ref main -f mode=deploy -f commit="$$commit"
+
+.PHONY: preflight
+preflight:
+	@../platform-stack/scripts/preflight "$(CURDIR)"
