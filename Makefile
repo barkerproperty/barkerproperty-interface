@@ -9,6 +9,3 @@ publish:
 	commit=$$(git rev-parse HEAD); \
 	gh workflow run deploy.yaml --ref main -f mode=deploy -f commit="$$commit"
 
-.PHONY: preflight
-preflight:
-	@$(HOME)/preflight "$(CURDIR)"
